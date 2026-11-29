@@ -16,4 +16,7 @@ entries['index.html']=new TextEncoder().encode(new TextDecoder().decode(entries[
 await mkdir(path.join(output,'downloads'),{recursive:true});
 const archive=zipSync(entries,{level:6});
 await writeFile(path.join(output,'downloads/pink-galaxy-viewer.zip'),archive);
+await mkdir(path.join(root,'downloads'),{recursive:true});
+await writeFile(path.join(root,'downloads/pink-galaxy-viewer.zip'),archive);
+await writeFile(path.join(output,'.nojekyll'),'');
 console.log(JSON.stringify({files:Object.keys(entries).length,zipBytes:archive.length,output}));
